@@ -179,7 +179,7 @@ Table~\ref{tab:layerA} and Figure~\ref{fig:tradeoff}(b) report the $\eta$ sweep.
 
 \subsection{H2: certified beats the relay, ties $\varphi$-balancing}
 
-Paired-seed comparison (Layer A final error, certified vs.\ sign): $0.0147$/$0.0272$, $0.0152$/$0.0369$, $0.0104$/$0.0396$, $0.0103$/$0.0772$, $0.0147$/$0.0515$ --- the certified controller is lower on \textbf{5/5} seeds; steady amplitude is lower on 5/5 ($0.188$--$0.203$ vs.\ $0.297$). In Layer B, accuracy is $0.8599\pm0.0054$ vs.\ $0.8613\pm0.0045$ ($-0.14$~pt, within the 1~pt pre-registered allowance). \textbf{The pre-registered H2 test passes.} The strict form --- strictly better than \emph{both} baselines --- is \emph{not} supported: $\varphi$-balancing achieves a lower Layer A error ($0.0093\pm0.0036$) at tied amplitude, and in Layer B its amplitude/imbalance ($0.4513/1.4408$) beat the certified PI arm ($0.6350/1.7661$). We report H2 as: certified $\approx$ $\varphi$ $\gg$ sign in Layer A; mixed in Layer B, where the no-dead-zone ablation is best (amplitude $0.2806\pm0.0252$).
+Paired-seed comparison (Layer A final error, certified vs.\ sign): $0.0147$/$0.0272$, $0.0152$/$0.0369$, $0.0104$/$0.0396$, $0.0103$/$0.0772$, $0.0147$/$0.0515$ --- the certified controller is lower on \textbf{5/5} seeds; steady amplitude is lower on 5/5 ($0.188$--$0.203$ vs.\ $0.297$). In Layer B (Table~\ref{tab:layerB}), accuracy is $0.8599\pm0.0054$ vs.\ $0.8613\pm0.0045$ ($-0.14$~pt, within the 1~pt pre-registered allowance). \textbf{The pre-registered H2 test passes.} The strict form --- strictly better than \emph{both} baselines --- is \emph{not} supported: $\varphi$-balancing achieves a lower Layer A error ($0.0093\pm0.0036$) at tied amplitude, and in Layer B its amplitude/imbalance ($0.4513/1.4408$) beat the certified PI arm ($0.6350/1.7661$). We report H2 as: certified $\approx$ $\varphi$ $\gg$ sign in Layer A; mixed in Layer B, where the no-dead-zone ablation is best (amplitude $0.2806\pm0.0252$).
 
 \subsection{H3: the bound is valid but loose --- falsified}
 
@@ -205,12 +205,12 @@ We cast MoE load balancing as a convex-dual control problem, built an ISS-certif
 
 \begin{thebibliography}{9}
 \bibitem{S1} Wang, L., Gao, H., Zhao, C., Sun, X., Dai, D. Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts. arXiv:2408.15664, 2025.
-\bibitem{S2} Chen, L., Li, J., Wang, Q., Liao, R., Li, S., Liang, C., Lao, N., Liu, Q. $\varphi$-Balancing for Mixture-of-Experts Training. 2026.
-\bibitem{S3} Hu, B., Lessard, L. Dissipativity Theory for Nesterov's Accelerated Method. arXiv:1703.08611, 2017.
+\bibitem{S2} Chen, L., Li, J., Wang, Q., Liao, R., Li, S., Liang, C., Lao, N., Liu, Q. $\varphi$-Balancing for Mixture-of-Experts Training. arXiv:2602.18916, 2026.
+\bibitem{S3} Hu, B., Lessard, L. Dissipativity Theory for Nesterov's Accelerated Method. arXiv:1706.04381, 2017.
 \bibitem{S4} Abate, A., Ahmed, D., Giacobbe, M., Peruffo, A. Formal Synthesis of Lyapunov Neural Networks. IEEE Control Systems Letters, 2021. DOI 10.1109/LCSYS.2020.3005328.
-\bibitem{S5} Zhu, W., Shi, L., Wei, K., Wang, Z., Zhou, Y., Zhang, H. Rethinking Convergence in MoE Training: The Role of Routing Sparsity. 2026.
+\bibitem{S5} Zhu, W., Shi, L., Wei, K., Wang, Z., Zhou, Y., Zhang, H. Rethinking Convergence in MoE Training: The Role of Routing Sparsity. arXiv:2602.18024, 2026.
 \bibitem{S6} Shi, L., Ou, B., Wei, K., Zhu, W., Wang, Z., Chen, Z. Stable-MoE: Lyapunov-based Token Routing for Distributed Mixture-of-Experts Training over Edge Networks. arXiv:2512.06784, 2025.
-\bibitem{S9} Zalando Research. Fashion-MNIST: A Novel Image Dataset for Benchmarking Machine Learning Algorithms. 2017.
+\bibitem{S9} Xiao, H., Rasul, K., Vollgraf, R. Fashion-MNIST: A Novel Image Dataset for Benchmarking Machine Learning Algorithms. arXiv:1708.07747, 2017.
 \end{thebibliography}
 
 \end{document}

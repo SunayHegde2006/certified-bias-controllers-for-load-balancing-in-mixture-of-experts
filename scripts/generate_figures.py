@@ -277,7 +277,8 @@ def fig2(d):
 def fig3(d):
     sim = d["sim"]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.2))
-    fig.subplots_adjust(left=0.075, right=0.91, top=0.88, bottom=0.115, wspace=0.24)
+    # right=0.88 leaves whitespace for the twin-axis "bias chatter (log)" label on panel (b)
+    fig.subplots_adjust(left=0.075, right=0.88, top=0.88, bottom=0.115, wspace=0.24)
 
     # (a) tradeoff scatter: steady amplitude vs dense load error
     conds = sorted({r["condition"] for r in sim})
