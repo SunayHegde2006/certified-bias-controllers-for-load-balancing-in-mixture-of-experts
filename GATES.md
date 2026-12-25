@@ -55,38 +55,47 @@ OWNS: paper/main.tex, paper/main.pdf, paper/main.log, paper/figures/**, scripts/
 
 Scope: Audit and fix the manuscript bibliography and cross-references against user-verified venues/IDs, confirm Figure 3(b) right-margin label is unclipped, recompile and visually audit main.pdf, then re-release the v1.0.0 GitHub release against the corrected commit via gh. Constraint: no experimental data altered, no simulations re-run (figures only from existing results/metrics.json).
 
-- [ ] G10: [2] Chen et al. $\varphi$-Balancing cited as ICML 2026 (PMLR 306) / arXiv:2605.15403 (OpenReview DZbzIOguz4); superseded ID 2602.18916 absent from paper/main.tex
+- [x] G10: [2] Chen et al. $\varphi$-Balancing cited as ICML 2026 (PMLR 306) / arXiv:2605.15403 (OpenReview DZbzIOguz4); superseded ID 2602.18916 absent from paper/main.tex
   CHECK: grep -qF 'ICML 2026 (PMLR 306)' paper/main.tex && grep -qF 'arXiv:2605.15403' paper/main.tex && grep -qF 'DZbzIOguz4' paper/main.tex && ! grep -qF '2602.18916' paper/main.tex && echo G10 PASS || echo G10 FAIL
   EXPECT: G10 PASS
+  EVIDENCE: 2026-12-25 grep gate -> G10 PASS; rendered refs page 7 of main.pdf shows "ICML 2026 (PMLR 306). arXiv:2605.15403. OpenReview: DZbzIOguz4."
 
-- [ ] G11: [3] Hu & Lessard cited as arXiv:1706.04381; wrong ID 1703.08611 absent from paper/main.tex
+- [x] G11: [3] Hu & Lessard cited as arXiv:1706.04381; wrong ID 1703.08611 absent from paper/main.tex
   CHECK: grep -qF 'arXiv:1706.04381' paper/main.tex && ! grep -qF '1703.08611' paper/main.tex && echo G11 PASS || echo G11 FAIL
   EXPECT: G11 PASS
+  EVIDENCE: 2026-12-25 grep gate -> G11 PASS; page 7 shows arXiv:1706.04381; stale ID 1703.08611 remains only in the frozen pre-registration record results/experimental_protocol.md:64 (left untouched on purpose)
 
-- [ ] G12: [5] Zhu et al. cited as ICML 2026 with OpenReview forum dNLXIVeCqn and no arXiv ID; 2602.18024 absent from paper/main.tex
+- [x] G12: [5] Zhu et al. cited as ICML 2026 with OpenReview forum dNLXIVeCqn and no arXiv ID; 2602.18024 absent from paper/main.tex
   CHECK: grep -qF 'dNLXIVeCqn' paper/main.tex && ! grep -qF '2602.18024' paper/main.tex && echo G12 PASS || echo G12 FAIL
   EXPECT: G12 PASS
+  EVIDENCE: 2026-12-25 grep gate -> G12 PASS; page 7 shows "ICML 2026. OpenReview: https://openreview.net/forum?id=dNLXIVeCqn" with no arXiv ID
 
-- [ ] G13: [7] Fashion-MNIST lists authors Xiao, Rasul, Vollgraf with arXiv:1708.07747
+- [x] G13: [7] Fashion-MNIST lists authors Xiao, Rasul, Vollgraf with arXiv:1708.07747
   CHECK: grep -qF 'Xiao, H., Rasul, K., Vollgraf, R. Fashion-MNIST' paper/main.tex && grep -qF 'arXiv:1708.07747' paper/main.tex && echo G13 PASS || echo G13 FAIL
   EXPECT: G13 PASS
+  EVIDENCE: 2026-12-25 grep gate -> G13 PASS; page 8 shows "Xiao, H., Rasul, K., Vollgraf, R. Fashion-MNIST ... arXiv:1708.07747, 2017"
 
-- [ ] G14: Section 5.2 cites Table 2 (tab:layerB) in the Layer B accuracy sentence
+- [x] G14: Section 5.2 cites Table 2 (tab:layerB) in the Layer B accuracy sentence
   CHECK: grep -qF 'In Layer B (Table~\ref{tab:layerB}), accuracy is' paper/main.tex && echo G14 PASS || echo G14 FAIL
   EXPECT: G14 PASS
+  EVIDENCE: 2026-12-25 grep gate -> G14 PASS; page 6 shows "In Layer B (Table 2), accuracy is 0.8599 +- 0.0054 vs. 0.8613 +- 0.0045" with the explicit Table 2 citation in-body
 
-- [ ] G15: Figure 3(b) right secondary-axis label unclipped: layout audit reports 0 clipped for fig3_ablation_tradeoffs and full-res render shows whitespace right of the label
+- [x] G15: Figure 3(b) right secondary-axis label unclipped: layout audit reports 0 clipped for fig3_ablation_tradeoffs and full-res render shows whitespace right of the label
   CHECK: .venv/Scripts/python.exe -c "import json; d=json.load(open('results/layout_audit.json',encoding='utf-8')); print('G15 PASS' if d['clipped_axes']==0 and d['figures']['fig3_ablation_tradeoffs']['clipped']==0 else 'G15 FAIL')"
   EXPECT: G15 PASS
+  EVIDENCE: 2026-12-25 layout_audit.json clipped_axes=0 and fig3_ablation_tradeoffs clipped=0; full-res right-edge crop of the PNG shows clean whitespace right of the rotated "bias chatter (log)" label; page-5 render unclipped
 
-- [ ] G16: Recompiled paper/main.log has zero undefined references/citations, zero overfull or underfull boxes, zero missing characters
+- [x] G16: Recompiled paper/main.log has zero undefined references/citations, zero overfull or underfull boxes, zero missing characters
   CHECK: ! grep -qi 'undefined' paper/main.log && ! grep -qi 'overfull' paper/main.log && ! grep -qF 'Missing character' paper/main.log && echo G16 PASS || echo G16 FAIL
   EXPECT: G16 PASS
+  EVIDENCE: 2026-12-25 after pdflatex x2: main.log has no undefined/overfull/underfull/Missing-character lines; verify.py G7 PASS (main.pdf 670KB, log clean, 8 pages)
 
-- [ ] G17: Rendered main.pdf pages inspected: references [1]-[7] match verified venues/IDs, fig3(b) label unclipped in the PDF, figures and tables in order (manual visual gate)
+- [x] G17: Rendered main.pdf pages inspected: references [1]-[7] match verified venues/IDs, fig3(b) label unclipped in the PDF, figures and tables in order (manual visual gate)
   CHECK: pdftoppm -png -r 150 paper/main.pdf <tmp>/moe_page
   EXPECT: rendered pages 1-8 exist; refs page, fig3 page and table pages inspected
+  EVIDENCE: 2026-12-25 pdftoppm -r 150 -> 8 pages; inspected pages 5-8: refs [1]-[7] match verified venues/IDs, fig3(b) unclipped, floats in order (fig1 p2, fig2 p3, fig3+Table 1 p5, Table 2+fig4 p6 per main.aux label map)
 
-- [ ] G18: GitHub release v1.0.0 tag points at the corrected HEAD commit
+- [x] G18: GitHub release v1.0.0 tag points at the corrected HEAD commit
   CHECK: [ "$(gh api repos/SunayHegde2006/certified-bias-controllers-for-load-balancing-in-mixture-of-experts/git/ref/tags/v1.0.0 --jq .object.sha)" = "$(git rev-parse HEAD)" ] && echo G18 PASS || echo G18 FAIL
   EXPECT: G18 PASS
+  EVIDENCE: 2026-12-25 gh api commits/v1.0.0 sha == git rev-parse HEAD (e110c8f7b6a2ccf4e2fa62d62702aadf64812549); release deleted with --cleanup-tag and recreated against main; release URL published
