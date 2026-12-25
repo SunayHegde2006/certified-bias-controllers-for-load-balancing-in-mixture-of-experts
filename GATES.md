@@ -48,3 +48,45 @@ Scope: End-to-end autonomous research mission: calibrate hardware, discover and 
   CHECK: .venv/Scripts/python.exe scripts/verify.py G9
   EXPECT: G9 PASS
   EVIDENCE: 2026-12-11 verify.py G9 -> "G9 PASS: no process tells in main.tex, all figures newer than generator" (gate added after the visual-QA pass: fig1 panel-A relayout + panel-B sensor arrow, fig3/fig4 captions corrected to match plotted data, discovery narrative and S7/S8 bibitems removed from the paper; figures regenerated again 2026-12-11 after the generator edits, so freshness holds)
+
+# Gates: Manuscript citation + layout audit, v1.0.0 re-release (2026-12-25)
+
+OWNS: paper/main.tex, paper/main.pdf, paper/main.log, paper/figures/**, scripts/generate_figures.py, results/layout_audit.json, GATES.md
+
+Scope: Audit and fix the manuscript bibliography and cross-references against user-verified venues/IDs, confirm Figure 3(b) right-margin label is unclipped, recompile and visually audit main.pdf, then re-release the v1.0.0 GitHub release against the corrected commit via gh. Constraint: no experimental data altered, no simulations re-run (figures only from existing results/metrics.json).
+
+- [ ] G10: [2] Chen et al. $\varphi$-Balancing cited as ICML 2026 (PMLR 306) / arXiv:2605.15403 (OpenReview DZbzIOguz4); superseded ID 2602.18916 absent from paper/main.tex
+  CHECK: grep -qF 'ICML 2026 (PMLR 306)' paper/main.tex && grep -qF 'arXiv:2605.15403' paper/main.tex && grep -qF 'DZbzIOguz4' paper/main.tex && ! grep -qF '2602.18916' paper/main.tex && echo G10 PASS || echo G10 FAIL
+  EXPECT: G10 PASS
+
+- [ ] G11: [3] Hu & Lessard cited as arXiv:1706.04381; wrong ID 1703.08611 absent from paper/main.tex
+  CHECK: grep -qF 'arXiv:1706.04381' paper/main.tex && ! grep -qF '1703.08611' paper/main.tex && echo G11 PASS || echo G11 FAIL
+  EXPECT: G11 PASS
+
+- [ ] G12: [5] Zhu et al. cited as ICML 2026 with OpenReview forum dNLXIVeCqn and no arXiv ID; 2602.18024 absent from paper/main.tex
+  CHECK: grep -qF 'dNLXIVeCqn' paper/main.tex && ! grep -qF '2602.18024' paper/main.tex && echo G12 PASS || echo G12 FAIL
+  EXPECT: G12 PASS
+
+- [ ] G13: [7] Fashion-MNIST lists authors Xiao, Rasul, Vollgraf with arXiv:1708.07747
+  CHECK: grep -qF 'Xiao, H., Rasul, K., Vollgraf, R. Fashion-MNIST' paper/main.tex && grep -qF 'arXiv:1708.07747' paper/main.tex && echo G13 PASS || echo G13 FAIL
+  EXPECT: G13 PASS
+
+- [ ] G14: Section 5.2 cites Table 2 (tab:layerB) in the Layer B accuracy sentence
+  CHECK: grep -qF 'In Layer B (Table~\ref{tab:layerB}), accuracy is' paper/main.tex && echo G14 PASS || echo G14 FAIL
+  EXPECT: G14 PASS
+
+- [ ] G15: Figure 3(b) right secondary-axis label unclipped: layout audit reports 0 clipped for fig3_ablation_tradeoffs and full-res render shows whitespace right of the label
+  CHECK: .venv/Scripts/python.exe -c "import json; d=json.load(open('results/layout_audit.json',encoding='utf-8')); print('G15 PASS' if d['clipped_axes']==0 and d['figures']['fig3_ablation_tradeoffs']['clipped']==0 else 'G15 FAIL')"
+  EXPECT: G15 PASS
+
+- [ ] G16: Recompiled paper/main.log has zero undefined references/citations, zero overfull or underfull boxes, zero missing characters
+  CHECK: ! grep -qi 'undefined' paper/main.log && ! grep -qi 'overfull' paper/main.log && ! grep -qF 'Missing character' paper/main.log && echo G16 PASS || echo G16 FAIL
+  EXPECT: G16 PASS
+
+- [ ] G17: Rendered main.pdf pages inspected: references [1]-[7] match verified venues/IDs, fig3(b) label unclipped in the PDF, figures and tables in order (manual visual gate)
+  CHECK: pdftoppm -png -r 150 paper/main.pdf <tmp>/moe_page
+  EXPECT: rendered pages 1-8 exist; refs page, fig3 page and table pages inspected
+
+- [ ] G18: GitHub release v1.0.0 tag points at the corrected HEAD commit
+  CHECK: [ "$(gh api repos/SunayHegde2006/certified-bias-controllers-for-load-balancing-in-mixture-of-experts/git/ref/tags/v1.0.0 --jq .object.sha)" = "$(git rev-parse HEAD)" ] && echo G18 PASS || echo G18 FAIL
+  EXPECT: G18 PASS
