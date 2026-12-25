@@ -1,6 +1,6 @@
 # Certified Bias Controllers for Load Balancing in Mixture-of-Experts
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25605151.svg)](https://doi.org/10.5281/zenodo.25605151)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25625988.svg)](https://doi.org/10.5281/zenodo.25625988)
 
 Autonomous cross-domain research mission (R2): discover a hypothesis through the
 Lacuna research graph, pre-register falsification tests, run deterministic
